@@ -17,6 +17,7 @@
     "socket.io": "^4.8.4"
   },
   "devDependencies": {
+    "joi": "^18.3.2",
     "nodemon": "^3.1.14"
   }
 }

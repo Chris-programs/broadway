@@ -3,55 +3,90 @@ schema_version: "5.1"
 name: Scratch Pad
 meta:
   id: wrk_scratchpad
-  created: 1793863669323
-  modified: 1793863669323
+  created: 1793864975050
+  modified: 1793864975050
   description: ""
 collection:
   - name: employee-db
     meta:
-      id: fld_e754517c868a46e698de9e15d0fdd9c3
+      id: fld_38c2a3ac481e48bfb3595db3950aa381
       created: 1793871333943
       modified: 1793871333943
       sortKey: -1793871333943
       description: ""
   - name: middleware-project
     meta:
-      id: fld_4ec8af188f584298a42b475a97001072
+      id: fld_c443d85c31af4a7ea1e329dfaad71670
       created: 1794195348450
       modified: 1794195348450
       sortKey: -1794195348450
       description: ""
   - name: chatbot
     meta:
-      id: fld_32fd74d6e92d44ff9ed8e44dab8626e2
+      id: fld_37aa97884c0843c6a4f0808214bac436
       created: 1794284978619
       modified: 1794284978619
       sortKey: -1794284978619
       description: ""
+  - name: BMTC
+    meta:
+      id: fld_035f8880ac1d459e9760ca1181cb4452
+      created: 1794285317561
+      modified: 1794285317561
+      sortKey: -1794285317561
+      description: ""
+  - name: Protected
+    meta:
+      id: fld_a75457dcad9b48118012ac74322e3fd8
+      created: 1794285439251
+      modified: 1794285439251
+      sortKey: -1794285439251
+      description: ""
   - name: helloworld
     meta:
-      id: fld_76488fde39fd4d82ba18548180519113
+      id: fld_7125be9f5e1341b9a434e8296d4717ac
       created: 1794361374765
       modified: 1794361374765
       sortKey: -1794361374765
       description: ""
+  - name: helloworld
+    meta:
+      id: fld_71b67045d5d94699a43e9fffd5e3f87c
+      created: 1794361437610
+      modified: 1794361437610
+      sortKey: -1794361437610
+      description: ""
   - name: phonebook
     meta:
-      id: fld_a65bda6c1773485188d284e7aea1aa59
+      id: fld_b0115582366144aa878738025443cd8b
       created: 1794365716963
       modified: 1794365716963
       sortKey: -1794365716963
       description: ""
+  - name: phonebook
+    meta:
+      id: fld_bfc9297cdd17481a9ef09979ae4d3fcb
+      created: 1794365931800
+      modified: 1794365931800
+      sortKey: -1794365931800
+      description: ""
+  - name: exception
+    meta:
+      id: fld_a7a591c9df364ef3a3a27c9ffa22cd6c
+      created: 1794448090531
+      modified: 1794448090531
+      sortKey: -1794448090531
+      description: ""
   - name: Exception filters
     meta:
-      id: fld_60610ad2362f4c5a9308d2d86748cdb5
+      id: fld_6ed1694c3e4a43be922dce7eb91bbbd1
       created: 1794450123935
       modified: 1794450123935
       sortKey: -1794450123935
       description: ""
   - name: questions
     meta:
-      id: fld_9bd8eecfcbcd42fcb5316a857aeaf335
+      id: fld_d74395787c5847e488857e69795a5bbc
       created: 1794450514251
       modified: 1795680516207
       sortKey: -1794450514251
@@ -60,7 +95,7 @@ collection:
       - url: http://localhost:8080/question/
         name: Get all questions
         meta:
-          id: req_4b2a17a3d1c24174a1e3812a9d8621ae
+          id: req_84eb36765bd342df8abcb62cd9f69c7c
           created: 1794450384078
           modified: 1795674168362
           isPrivate: false
@@ -84,7 +119,7 @@ collection:
       - url: http://localhost:8080/question/保養
         name: Get a question by keyword
         meta:
-          id: req_e5f4746d3343491aac49e5f0b50523e5
+          id: req_505ca5bd9fac44abad938692e89bb187
           created: 1794453053867
           modified: 1795676418668
           isPrivate: false
@@ -102,7 +137,7 @@ collection:
       - url: http://localhost:8080/question/add
         name: Add a new question
         meta:
-          id: req_2afae30b65864adfb50d2994d4aed3ce
+          id: req_da45bc2eba424087a9d45734a55c0b94
           created: 1794453197157
           modified: 1795592626366
           isPrivate: false
@@ -143,7 +178,7 @@ collection:
       - url: http://localhost:8080/question/edit/6b068c64cf343dca73e43afb
         name: Edit a question by id
         meta:
-          id: req_de755586924a40a2b9caee40f507cd08
+          id: req_fa38f00c3b5840b784a48541a79cb54e
           created: 1794453492081
           modified: 1795674282221
           isPrivate: false
@@ -171,7 +206,7 @@ collection:
       - url: http://localhost:8080/question/delete/6b0691b843fd0b8330ad80e5
         name: Delete a question by id
         meta:
-          id: req_538ffe60091c4084bb4e32b02994d322
+          id: req_230fda8b60ae49139b7215d3829f9fa2
           created: 1794453737446
           modified: 1795674428552
           isPrivate: false
@@ -186,65 +221,263 @@ collection:
             send: true
             store: true
           rebuildPath: true
+  - name: pipe
+    meta:
+      id: fld_dc20f054ba7f4bd485996f301e7b95e2
+      created: 1794466751753
+      modified: 1794468161148
+      sortKey: -1794466751753
+      description: ""
   - name: Pipe
     meta:
-      id: fld_fc9773bf4ef5434e96251505ef559586
+      id: fld_53d48f6bd4454a7da6caaf39569a2856
       created: 1794880863903
       modified: 1794880863903
       sortKey: -1794880863903
       description: ""
   - name: Functional Middleware
     meta:
-      id: fld_806af8a6bb3e43a5897bbabf5ecc73b9
+      id: fld_10f00d4d18fe4da4822d3cc63cccd1bc
       created: 1794881059133
       modified: 1794881059133
       sortKey: -1794881059133
       description: ""
+  - name: MiddleWare
+    meta:
+      id: fld_b611155754fa429e98a5141378125be9
+      created: 1794881163329
+      modified: 1794881163329
+      sortKey: -1794881163329
+      description: ""
   - name: Class Middleware
     meta:
-      id: fld_1fda7f4d15e446bfb9fe9fe2fba24589
+      id: fld_ab167ba064eb43039e428ae5b2bf2183
       created: 1794885540044
       modified: 1794885540044
       sortKey: -1794885540044
       description: ""
   - name: Guard
     meta:
-      id: fld_8b49d71bb08b4446bfa18af38ca4db9f
+      id: fld_907d9a3182e64404a00ef448820b1cb6
       created: 1794888652238
       modified: 1794888652238
       sortKey: -1794888652238
       description: ""
+  - name: TaskManager
+    meta:
+      id: fld_b4d9e99c71024de596e1c9fd9b0c2465
+      created: 1794966377308
+      modified: 1794970322516
+      sortKey: -1794966377308
+      description: ""
+  - name: User Management
+    meta:
+      id: fld_1863b0c06d464a3cb0d300c40da0e188
+      created: 1794969476889
+      modified: 1794969476889
+      sortKey: -1794969476889
+      description: ""
   - name: User Management System
     meta:
-      id: fld_d94220f4ab7542faa86fdeb6f072d136
+      id: fld_94de9a50dc264f509111f9c113c188f0
       created: 1794969760198
       modified: 1794969760198
       sortKey: -1794969760198
       description: ""
   - name: Task Management System
     meta:
-      id: fld_c233af41dd4c40bbbc9e7e1eead7a090
+      id: fld_934091753790432a9686c7a791395e8d
       created: 1794974703132
       modified: 1794974703132
       sortKey: -1794974703132
       description: ""
+  - name: Broadway
+    meta:
+      id: fld_2f9bd4060a0b4f93a66edd7e6e0663f9
+      created: 1794986330893
+      modified: 1794986330893
+      sortKey: -1794986330893
+      description: ""
+  - name: products
+    meta:
+      id: fld_15ce54bff5ee4d4fb69e387d1340425e
+      created: 1794986448731
+      modified: 1796007816852
+      sortKey: -1795321982543.5
+      description: ""
+    children:
+      - url: http://localhost:8080/product/冷凍飲品/90/93
+        name: search by keywords and prices
+        meta:
+          id: req_ca074d232e214b77a0f1b8c7ee6f8bf6
+          created: 1794986347595
+          modified: 1796007735144
+          isPrivate: false
+          description: ""
+          sortKey: -1796007722530
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/product/冷凍飲品
+        name: search by keyword
+        meta:
+          id: req_76fe120582e745659640350c94a43a7c
+          created: 1794986353790
+          modified: 1796007732273
+          isPrivate: false
+          description: ""
+          sortKey: -1796007722430
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/product/4006
+        name: delete
+        meta:
+          id: req_df2407be7a2846a1851f393fbd331507
+          created: 1794986356807
+          modified: 1796007730633
+          isPrivate: false
+          description: ""
+          sortKey: -1796007722330
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/product/4006
+        name: update
+        meta:
+          id: req_09954f0643474e18bcddf86e0a7a45ff
+          created: 1794986358857
+          modified: 1796007728545
+          isPrivate: false
+          description: ""
+          sortKey: -1796007722230
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |2-
+              {
+                "id": "4006",
+                "name": "陶瓷暖風機 2",
+                "category": "環境控制家電",
+                "price": 90,
+                "description": "具備過熱保護與溫度控制功能的輕巧暖風機。"
+              }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/product
+        name: readAll
+        meta:
+          id: req_6906a73ea0d6431aaacc35ad88b13aef
+          created: 1794986361565
+          modified: 1796007756425
+          isPrivate: false
+          description: ""
+          sortKey: -1796007722130
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/product
+        name: create
+        meta:
+          id: req_d0d4562392194631b82e438593fa1746
+          created: 1794986363918
+          modified: 1796007722127
+          isPrivate: false
+          description: ""
+          sortKey: -1796007722030
+        method: POST
+        body:
+          mimeType: application/json
+          text: |2-
+              {
+                "id": "4006",
+                "name": "陶瓷暖風機",
+                "category": "環境控制家電",
+                "price": 70,
+                "description": "具備過熱保護與溫度控制功能的輕巧暖風機。"
+              }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: employee_api
+    meta:
+      id: fld_62508017eff14bd0ba4ef26fad28bc13
+      created: 1795657634194
+      modified: 1795657634194
+      sortKey: -1795657634194
+      description: ""
   - name: Employees
     meta:
-      id: fld_c9bdfe65dbfe454e94180332ca87233e
+      id: fld_227ca8a019af4e8b81c6dcccd1e222a9
       created: 1795658318072
       modified: 1795658318072
       sortKey: -1795658318072
       description: ""
+  - name: Journals
+    meta:
+      id: fld_79bb1350e9d54efbafa4dc219f7694f9
+      created: 1795660292153
+      modified: 1795660292153
+      sortKey: -1795660292153
+      description: ""
+  - name: Health Tracker
+    meta:
+      id: fld_15b3936b83de4af7a8f95fbe8bfa9da0
+      created: 1795661989710
+      modified: 1795661989710
+      sortKey: -1795661989710
+      description: ""
   - name: travel-journal
     meta:
-      id: fld_780f310b167b44989c2212b1802ad79e
+      id: fld_c1da5baa598a405f8e0b8c0ac57f502e
       created: 1795664494162
       modified: 1795665652985
       sortKey: -1795664494162
       description: ""
   - name: healthtracker
     meta:
-      id: fld_d2e323a61bfc4ed0a6582936b35cdc72
+      id: fld_43945ceb1b694593a8f9422d68b827e8
       created: 1795668551676
       modified: 1795668551676
       sortKey: -1795668551676
@@ -253,12 +486,12 @@ cookieJar:
   name: Default Jar
   meta:
     id: jar_99d30891da4bdcebc63947a8fc17f076de878684
-    created: 1793865053301
-    modified: 1793865053301
+    created: 1793865000253
+    modified: 1793865000253
 environments:
   name: Base Environment
   meta:
     id: env_99d30891da4bdcebc63947a8fc17f076de878684
-    created: 1793865053231
-    modified: 1793865053231
+    created: 1793865000206
+    modified: 1793865000206
     isPrivate: false
