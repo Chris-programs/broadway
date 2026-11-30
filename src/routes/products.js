@@ -3,10 +3,8 @@ import mongoose from "mongoose";
 import { Product, productValidationSchema } from "../models/productSchema.js";
 
 let router = express.Router();
-mongoose.connect('mongodb://localhost:27017/broadway');
 
-
-// (C) add product : http://localhost/product/
+// (C) add product : http://localhost:8080/product/
 router.post('/', async (req, res) => {
     const { error } = productValidationSchema.validate(req.body);
     if (error) return res.status(400).send(error.details[0].message);
@@ -20,7 +18,7 @@ router.post('/', async (req, res) => {
     }
 });
 
-// (R) get all products : http://localhost/product/#id
+// (R) get all products : http://localhost:8080/product/#id
 router.get('/', async (req, res) => {
     try {
         const product = await Product.find();
@@ -34,7 +32,7 @@ router.get('/', async (req, res) => {
 });
 
 
-// (U) update product : http://localhost/product/#id
+// (U) update product : http://localhost:8080/product/#id
 router.put('/:id', async (req, res) => {    
     const { error } = productValidationSchema.validate(req.body);
     if (error) return res.status(400).send(error.details[0].message);
@@ -45,14 +43,14 @@ router.put('/:id', async (req, res) => {
             { new: true, upsert: false}
         );
         if (!product) {
-            return res.statu(400).send();
+            return res.status(400).send();
         }
         res.send(product);
     } catch (error) {
         res.status(400).send(error);    }
 });
 
-// (D) delete product : http://localhost/product/#id
+// (D) delete product : http://localhost:8080/product/#id
 router.delete('/:id', async (req, res) => {
     try {
         const product = await Product.deleteOne({id: req.params.id});
@@ -65,7 +63,7 @@ router.delete('/:id', async (req, res) => {
     }
 });
 
-// (R) get product by product price: http://localhost/product/lowest_price/highest_price
+// (R) get product by product price: http://localhost/product/keywords/lowest_price/highest_price
 router.get('/:keywords/:lowest/:highest', async (req, res) => {
     console.log('Hit : ' + '/:keywords/:lowest/:highest');
     try {
@@ -123,4 +121,4 @@ router.get('/:keywords', async (req, res) => {
     }
 });
 
-export { router };
+export default router;

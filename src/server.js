@@ -1,6 +1,6 @@
 import express from 'express';
 import questionRoute from './routes/question.js';
-import { router as productsRouter } from './routes/products.js';
+import productsRouter from './routes/products.js';
 import mongoose from 'mongoose';
 
 const app = express();

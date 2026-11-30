@@ -1,16 +1,6 @@
 import { mongoose } from "mongoose";
 import Joi from "joi";
 
-/*
-const productSchema = new mongoose.Schema({
-    id: { type: String, required: true },
-    name: { type: String, required: true },
-    category: { type: String, required: true },
-    price: { type: Number},
-    description: { type: String }
-});
-*/
-
 const productSchema = new mongoose.Schema({
     id: String,
     name: String,
