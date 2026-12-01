@@ -9,7 +9,7 @@ const productSchema = new mongoose.Schema({
     description: String,
 });
 
-const productValidationSchema = Joi.object({
+const joiSchema = Joi.object({
     id: Joi.string().required(),
     name: Joi.string().required(),
     category: Joi.string().required(),
@@ -17,7 +17,8 @@ const productValidationSchema = Joi.object({
     description: Joi.string().required(),
 });
 
+productSchema.statics.joiSchema = joiSchema;
 
 const Product = mongoose.model('Product', productSchema);
 
-export { Product, productValidationSchema }
+export default Product;

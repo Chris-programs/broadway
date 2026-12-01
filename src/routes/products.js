@@ -1,12 +1,11 @@
 import express from 'express';
-import mongoose from "mongoose";
-import { Product, productValidationSchema } from "../models/productSchema.js";
+import Product from "../models/productSchema.js";
 
 let router = express.Router();
 
 // (C) add product : http://localhost:8080/product/
 router.post('/', async (req, res) => {
-    const { error } = productValidationSchema.validate(req.body);
+    const { error } =  Product.joiSchema.validate(req.body);
     if (error) return res.status(400).send(error.details[0].message);
 
     try {
@@ -34,7 +33,7 @@ router.get('/', async (req, res) => {
 
 // (U) update product : http://localhost:8080/product/#id
 router.put('/:id', async (req, res) => {    
-    const { error } = productValidationSchema.validate(req.body);
+    const { error } =  Product.joiSchema.validate(req.body);
     if (error) return res.status(400).send(error.details[0].message);
 
     try {
