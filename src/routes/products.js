@@ -89,7 +89,7 @@ router.get('/:keywords/:lowest/:highest', async (req, res) => {
             return res.status(400).send();
         }
         console.log(results);
-        res.send(results);
+        res.send(results.map(p => p.toString()).join("\n\n"));
     } catch (err) {
         console.log("Error catched: Get product fail.");
         console.log(err);
@@ -113,7 +113,7 @@ router.get('/:keywords', async (req, res) => {
             return res.status(400).send();
         }
         console.log(results);
-        res.send(results);
+        res.send(results.map(p => p.toString()).join("\n\n"));
     } catch (err) {
         console.log("Error catched: Get product fail.");
         console.log(err);
