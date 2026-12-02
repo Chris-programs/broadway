@@ -1,6 +1,7 @@
 import express from 'express';
 import questionRoute from './routes/question.js';
 import productsRouter from './routes/products.js';
+import shopsRouter from './routes/shops.js';
 import mongoose from 'mongoose';
 
 const app = express();
@@ -9,6 +10,7 @@ app.use(express.json());
 
 app.use('/product', productsRouter);
 app.use('/question', questionRoute);
+app.use('/shop', shopsRouter);
 
 const connectDB = async () => {
   try {

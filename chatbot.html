@@ -445,202 +445,211 @@
       </div>
     </div>
 
-    <script>
-      const socket = io('http://localhost:3000');
+   <script>
+        // 設定連線目標 (假設學生的 Server 在 localhost:3000)
+        const socket = io('http://localhost:3000');
+        
+        const statusText = document.getElementById('connection-status');
+        const statusDot = document.getElementById('status-indicator');
+        const sendBtn = document.getElementById('send-btn');
+        const msgInput = document.getElementById('msg-input');
+        const messagesArea = document.getElementById('messages-area');
+        const form = document.getElementById('input-area');
 
-      const statusText = document.getElementById('connection-status');
-      const statusDot = document.getElementById('status-indicator');
-      const sendBtn = document.getElementById('send-btn');
-      const msgInput = document.getElementById('msg-input');
-      const messagesArea = document.getElementById('messages-area');
-      const form = document.getElementById('input-area');
+        const shareGpsBtn = document.getElementById('share-gps-btn');
+        const pickMapBtn = document.getElementById('pick-map-btn');
+        const mapModal = document.getElementById('map-modal');
+        const closeMapBtn = document.getElementById('close-map-btn');
 
-      const shareGpsBtn = document.getElementById('share-gps-btn');
-      const pickMapBtn = document.getElementById('pick-map-btn');
-      const mapModal = document.getElementById('map-modal');
-      const closeMapBtn = document.getElementById('close-map-btn');
+        let mapInstance = null;
+        let mapClickHandler = null;
 
-      let mapInstance = null;
-      let mapClickHandler = null;
-
-      socket.on('connect', () => {
-        statusText.innerText = '線上';
-        statusDot.classList.add('online');
-        sendBtn.disabled = false;
-      });
-
-      socket.on('disconnect', () => {
-        statusText.innerText = '已斷線 (請檢查 Server)';
-        statusDot.classList.remove('online');
-        sendBtn.disabled = true;
-      });
-
-      socket.on('bot_message', (data) => {
-        const text = typeof data === 'object' ? data.text : data;
-        showTypingIndicator();
-        setTimeout(() => {
-          removeTypingIndicator();
-          appendMessage(text, 'bot');
-        }, 800);
-      });
-
-      function showTypingIndicator() {
-        if (document.getElementById('typing-bubble')) return;
-        const div = document.createElement('div');
-        div.classList.add('message', 'bot');
-        div.id = 'typing-bubble';
-        div.innerHTML = `
-          <div class="typing-indicator">
-            <div class="typing-dot"></div>
-            <div class="typing-dot"></div>
-            <div class="typing-dot"></div>
-          </div>
-        `;
-        messagesArea.appendChild(div);
-        messagesArea.scrollTop = messagesArea.scrollHeight;
-      }
-
-      function removeTypingIndicator() {
-        const bubble = document.getElementById('typing-bubble');
-        if (bubble) bubble.remove();
-      }
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const text = msgInput.value.trim();
-        if (!text) return;
-        sendMessageToServer(text);
-        msgInput.value = '';
-      });
-
-      function sendMessageToServer(text) {
-        const msgId = 'msg-' + Date.now();
-        appendMessage(text, 'user', msgId);
-
-        socket.emit('user_message', {
-          text: text,
-          chat: { id: socket.id },
-          from: {
-            id: socket.id,
-            first_name: 'Student',
-            is_bot: false,
-          },
+        // 1. 處理連線狀態
+        socket.on('connect', () => {
+            statusText.innerText = '線上';
+            statusDot.classList.add('online');
+            sendBtn.disabled = false;
         });
 
-        setTimeout(() => updateMsgStatus(msgId, 'delivered'), 500);
-        setTimeout(() => updateMsgStatus(msgId, 'read'), 1200);
-      }
+        socket.on('disconnect', () => {
+            statusText.innerText = '已斷線 (請檢查 Server)';
+            statusDot.classList.remove('online');
+            sendBtn.disabled = true;
+        });
 
-      shareGpsBtn.addEventListener('click', () => {
-        if (!navigator.geolocation) {
-          appendMessage('此瀏覽器不支援定位功能。', 'bot');
-          return;
-        }
-        shareGpsBtn.disabled = true;
-        shareGpsBtn.textContent = '⏳';
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            const lat = pos.coords.latitude;
-            const lng = pos.coords.longitude;
-            const text = `📍 分享即時位置：(${lat.toFixed(5)}, ${lng.toFixed(5)})`;
-            sendMessageToServer(text);
-            shareGpsBtn.disabled = false;
-            shareGpsBtn.textContent = '📍';
-          },
-          (err) => {
-            console.error(err);
-            appendMessage(
-              '無法取得定位，請確認已允許瀏覽器使用定位功能。',
-              'bot',
+        // 2. 接收來自 Server (Bot) 的訊息
+        socket.on('bot_message', (data) => {
+            // 兼容純文字或物件格式
+            const text = typeof data === 'object' ? data.text : data;
+            appendMessage(text, 'bot');
+        });
+
+        // 3. 發送文字訊息給 Server
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = msgInput.value.trim();
+            if (!text) return;
+
+            // 顯示在自己的畫面上
+            appendMessage(text, 'user');
+
+            // 發送給後端 (模擬 Telegram 的 msg 物件結構)
+            socket.emit('user_message', {
+                text: text,
+                chat: { id: socket.id }, // 用 socket.id 模擬 chat_id
+                from: {
+                    id: socket.id,
+                    first_name: 'Student',
+                    is_bot: false
+                }
+            });
+
+            msgInput.value = '';
+        });
+
+        // 4. 分享即時 GPS 位置
+        shareGpsBtn.addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                appendMessage('此瀏覽器不支援定位功能。', 'bot');
+                return;
+            }
+
+            shareGpsBtn.disabled = true;
+            shareGpsBtn.textContent = '⏳';
+
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude;
+                    const lng = pos.coords.longitude;
+
+                    const text = `📍 分享即時位置：(${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+
+                    // 顯示喺自己畫面
+                    appendMessage(text, 'user');
+
+                    // 發送俾後端：沿用 user_message 事件，但多傳 location
+                    socket.emit('user_message', {
+                        text: text,
+                        location: {
+                            latitude: lat,
+                            longitude: lng,
+                            is_live: false
+                        },
+                        chat: { id: socket.id },
+                        from: {
+                            id: socket.id,
+                            first_name: 'Student',
+                            is_bot: false
+                        }
+                    });
+
+                    shareGpsBtn.disabled = false;
+                    shareGpsBtn.textContent = '📍';
+                },
+                (err) => {
+                    console.error(err);
+                    appendMessage('無法取得定位，請確認已允許瀏覽器使用定位功能。', 'bot');
+                    shareGpsBtn.disabled = false;
+                    shareGpsBtn.textContent = '📍';
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0
+                }
             );
-            shareGpsBtn.disabled = false;
-            shareGpsBtn.textContent = '📍';
-          },
-          { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
-        );
-      });
-
-      pickMapBtn.addEventListener('click', () => {
-        mapModal.style.display = 'flex';
-        if (!mapInstance) {
-          mapInstance = L.map('map').setView([22.302711, 114.177216], 12);
-          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; OpenStreetMap contributors',
-          }).addTo(mapInstance);
-        }
-        if (mapClickHandler) {
-          mapInstance.off('click', mapClickHandler);
-        }
-        mapClickHandler = function (e) {
-          const lat = e.latlng.lat;
-          const lng = e.latlng.lng;
-          const text = `📍 分享地圖選擇位置：(${lat.toFixed(5)}, ${lng.toFixed(5)})`;
-          sendMessageToServer(text);
-          mapModal.style.display = 'none';
-        };
-        mapInstance.on('click', mapClickHandler);
-        setTimeout(() => {
-          mapInstance.invalidateSize();
-        }, 100);
-      });
-
-      closeMapBtn.addEventListener('click', () => {
-        mapModal.style.display = 'none';
-      });
-      mapModal.addEventListener('click', (e) => {
-        if (e.target === mapModal) mapModal.style.display = 'none';
-      });
-
-      function appendMessage(text, sender, id = '') {
-        const div = document.createElement('div');
-        div.classList.add('message', sender);
-        if (id) div.id = id;
-
-        const time = new Date().toLocaleTimeString([], {
-          hour: '2-digit',
-          minute: '2-digit',
         });
 
-        let ticksHTML = '';
-        if (sender === 'user') {
-          ticksHTML = `<span class="status-ticks sent" id="tick-${id}">✓</span>`;
+        // 5. 打開地圖揀位置
+        pickMapBtn.addEventListener('click', () => {
+            mapModal.style.display = 'flex';
+
+            // 第一次開啟先初始化地圖
+            if (!mapInstance) {
+                mapInstance = L.map('map').setView([22.302711, 114.177216], 12); // 預設香港中環附近
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(mapInstance);
+            }
+
+            // 每次打開都重新註冊 click handler
+            if (mapClickHandler) {
+                mapInstance.off('click', mapClickHandler);
+            }
+
+            mapClickHandler = function (e) {
+                const lat = e.latlng.lat;
+                const lng = e.latlng.lng;
+                const text = `📍 分享地圖選擇位置：(${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+
+                appendMessage(text, 'user');
+
+                socket.emit('user_message', {
+                    text: text,
+                    location: {
+                        latitude: lat,
+                        longitude: lng,
+                        selected_on_map: true
+                    },
+                    chat: { id: socket.id },
+                    from: {
+                        id: socket.id,
+                        first_name: 'Student',
+                        is_bot: false
+                    }
+                });
+
+                mapModal.style.display = 'none';
+            };
+
+            mapInstance.on('click', mapClickHandler);
+
+            // 修正第一次顯示時地圖尺寸問題
+            setTimeout(() => {
+                mapInstance.invalidateSize();
+            }, 100);
+        });
+
+        // 關閉地圖彈窗（唔揀就關）
+        closeMapBtn.addEventListener('click', () => {
+            mapModal.style.display = 'none';
+        });
+
+        // 點 backdrop 關閉
+        mapModal.addEventListener('click', (e) => {
+            if (e.target === mapModal) {
+                mapModal.style.display = 'none';
+            }
+        });
+
+        // 輔助功能：將訊息加入畫面
+        function appendMessage(text, sender) {
+            const div = document.createElement('div');
+            div.classList.add('message', sender);
+            
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            div.innerHTML = `
+                ${escapeHtml(text)}
+                <div class="time">${time}</div>
+            `;
+            
+            messagesArea.appendChild(div);
+            messagesArea.scrollTop = messagesArea.scrollHeight; // 自動捲動到底部
         }
 
-        div.innerHTML = `
-          <div class="msg-text">${escapeHtml(text)}</div>
-          <div class="msg-meta">
-            <span class="time">${time}</span>
-            ${ticksHTML}
-          </div>
-        `;
-
-        messagesArea.appendChild(div);
-        messagesArea.scrollTop = messagesArea.scrollHeight;
-      }
-
-      function updateMsgStatus(id, status) {
-        const tickEl = document.getElementById(`tick-${id}`);
-        if (!tickEl) return;
-
-        if (status === 'delivered') {
-          tickEl.textContent = '✓✓';
-          tickEl.className = 'status-ticks delivered';
-        } else if (status === 'read') {
-          tickEl.textContent = '✓✓';
-          tickEl.className = 'status-ticks'; // 藍色雙勾
+        // 簡單的 XSS 防護
+        function escapeHtml(text) {
+            if (!text) return text;
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
-      }
-
-      function escapeHtml(text) {
-        if (!text) return text;
-        return text
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
-      }
     </script>
   </body>
 </html>

@@ -60,3 +60,39 @@ bot.onText(/\/question (.+)/, async function (msg, match) {
     }
   }
 });
+
+function printoutShop(shops, bot, fromId, resp) {
+    shops.forEach((shop) => {
+        resp += `${shop.Name_cn} ${shop.Name_en}\n`;
+        resp += `地區: ${shop.District_cn} ${shop.District_en}\n`;
+        resp += `地址: ${shop.Address_cn}\n${shop.Address_en}\n`;
+        resp += `營業時間: ${shop.Opening_hours_cn} ${shop.Opening_hours_en}\n`;
+        resp += `電話: ${shop.Phone}\n`;
+        resp += `座標: ${shop.Latitude}, ${shop.Longitude}`;
+        console.log(resp);
+        bot.sendMessage(fromId, resp);
+        resp = "";
+    });
+}
+
+bot.on('location', async (msg) => {
+    try {
+        let fromId = msg.from.id;
+        let resp = "";
+        const lat = msg.location.latitude;
+        const lon = msg.location.longitude;
+        let shopJSON = await getJSON(`http://localhost:8080/shop/${lat}/${lon}`);
+        let result = shopJSON.data.data || shopJSON.data;
+        if (result.length > 0) {
+            printoutShop(result, bot, fromId, resp);
+        } else {
+            bot.sendMessage(fromId, "No nearby Broadway shops within 2km.");
+        }
+    } catch (err) {
+        if (err.response && err.response.status === 404) {
+            bot.sendMessage(msg.from.id, "No nearby Broadway shops within 2km.");
+        } else {
+            console.log(err);
+        }
+    }
+});
