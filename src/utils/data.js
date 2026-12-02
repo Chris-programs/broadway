@@ -13,17 +13,5 @@ const getJSON = async (url) => {
   return await axios.get(url);
 };
 
-const printQuestion = (items, bot, fromId, resp) => {
-  items.data.forEach((item) => {
-    resp += `🟡 問: ${item.question_cn}\n`;
-    resp += `🟢 答: ${item.answer_cn}\n`;
-    resp += '🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸\n';
-    resp += `🟡 Q: ${item.question_en}\n`;
-    resp += `🟢 A: ${item.answer_en}`;
-    // console.log(resp);
-    bot.sendMessage(fromId, resp);
-    resp = '';
-  });
-};
 
-export { readJSONfile, writeJSONfile, getJSON, printQuestion };
+export { readJSONfile, writeJSONfile, getJSON };
