@@ -553,7 +553,7 @@ collection:
         meta:
           id: req_3441881ddca34479ab960dc2c3da86cb
           created: 1796115746973
-          modified: 1796115906922
+          modified: 1796182342884
           isPrivate: false
           description: ""
           sortKey: -1796115740142
@@ -591,19 +591,33 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8080/shop/
+      - url: http://localhost:8080/shop/020
         name: update shop by id
         meta:
           id: req_055129d5f26e4bf28cb39a75d6d2b3fe
           created: 1796115751938
-          modified: 1796116676283
+          modified: 1796183102362
           isPrivate: false
           description: ""
           sortKey: -1796115740092
         method: PUT
         body:
           mimeType: application/json
-          text: ""
+          text: >-
+            {
+                    "Id": "020",
+                    "District_en": "Islands",
+                    "District_cn": "離島區",
+                    "Name_en": "Broadway CITY GATE",
+                    "Name_cn": "百老滙 (東薈城名店倉分店)",
+                    "Address_en": "Shop 502, Level 5, Citygate Outlets, 20 Tat Tung Road, Tung Chung, Lantau Island, N.T.",
+                    "Address_cn": "新界大嶼山東涌達東路20號東薈城名店倉5樓502號舖",
+                    "Opening_hours_en": "11:00 AM - 9:00 PM daily",
+                    "Opening_hours_cn": "每日上午11:00至晚上9:00",
+                    "Phone": "2109 0968",
+                    "Longitude": 113.9408,
+                    "Latitude": 22.2896
+                }
         headers:
           - name: Content-Type
             value: application/json
