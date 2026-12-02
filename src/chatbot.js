@@ -100,12 +100,12 @@ bot.on('location', async (msg) => {
         if (result.data.length > 0) {
             printoutShop(result.data, bot, fromId, resp);
         }  else {
-            bot.sendMessage(fromId, "No nearby Broadway shops within 2km.");
+            bot.sendMessage(fromId, "2公里內沒有百老匯商店");
         } 
     } catch (err) {
         // console.log(err);
         if (err.status == 404) {
-            bot.sendMessage(fromId, "No nearby Broadway shops within 2km.");
+            bot.sendMessage(fromId, "2公里內沒有百老匯商店");
         }
     }
 });
