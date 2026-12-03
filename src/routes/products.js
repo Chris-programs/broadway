@@ -64,7 +64,7 @@ router.delete('/:id', async (req, res) => {
 
 // (R) get product by product price: http://localhost/product/keywords/lowest_price/highest_price
 router.get('/:keywords/:lowest/:highest', async (req, res) => {
-    console.log('Hit : ' + '/:keywords/:lowest/:highest');
+    // console.log('Hit : ' + '/:keywords/:lowest/:highest');
     try {
         const keywords = req.params.keywords;
         const lowest = Number(req.params.lowest);
@@ -88,8 +88,12 @@ router.get('/:keywords/:lowest/:highest', async (req, res) => {
         if (!results) {
             return res.status(400).send();
         }
-        console.log(results);
-        res.send(results.map(p => p.toString()).join("\n\n"));
+        // console.log(results);
+        if (results.length > 0) {
+            res.send(results.map(p => p.toString()).join("\n\n"));
+        } else {
+            res.send("沒有相關產品");
+        }
     } catch (err) {
         console.log("Error catched: Get product fail.");
         console.log(err);
@@ -99,7 +103,7 @@ router.get('/:keywords/:lowest/:highest', async (req, res) => {
 
 // (R) get product by keyword: http://localhost/product/keywords
 router.get('/:keywords', async (req, res) => {
-    console.log('Hit : ' + '/:keywords');    
+    // console.log('Hit : ' + '/:keywords');    
     try {
         let keywords = req.params.keywords;
         const results = await Product.find({
@@ -112,8 +116,12 @@ router.get('/:keywords', async (req, res) => {
         if (!results) {
             return res.status(400).send();
         }
-        console.log(results);
-        res.send(results.map(p => p.toString()).join("\n\n"));
+        // console.log(results);
+        if (results.length) {
+            res.send(results.map(p => p.toString()).join("\n\n"));
+        } else {
+            res.send("沒有相關產品");
+        }
     } catch (err) {
         console.log("Error catched: Get product fail.");
         console.log(err);

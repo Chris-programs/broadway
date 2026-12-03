@@ -32,7 +32,7 @@ bot.onText(/^\/product\s+([\u4E00-\u9FFFa-zA-Z0-9]+)$/i, async function(msg, mat
         if (result.data.length) {
             bot.sendMessage(chatId, result.data);
         } else {
-            bot.sendMessage(chatId, "沒有相關產品");
+            bot.sendMessage(chatId, "/home/ct-student/snap/obs-studio/common");
         }
     } catch (err) {
         console.log(err);
