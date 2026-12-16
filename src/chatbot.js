@@ -37,7 +37,7 @@ bot.onText(
       if (result.data.length) {
         bot.sendMessage(chatId, result.data);
       } else {
-        bot.sendMessage(chatId, '/home/ct-student/snap/obs-studio/common');
+        bot.sendMessage(chatId, '沒有相關產品');
       }
     } catch (err) {
       console.log(err);
